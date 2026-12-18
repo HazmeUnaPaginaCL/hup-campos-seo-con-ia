@@ -13,6 +13,9 @@ defined( 'ABSPATH' ) || exit;
 
 class Assets {
 
+    /** Versión de hup-ui copiada en hup-ui/. Se sube al copiar la maestra. */
+    private const UI_VERSION = '1.5.0';
+
     public function __construct() {
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue' ] );
         add_action( 'admin_post_hcsai_save_settings', [ $this, 'handle_save_settings' ] );
@@ -31,11 +34,10 @@ class Assets {
         // hup-ui (sistema de diseño HUP) y encima las piezas propias del plugin.
         // La hoja antigua hup-seo.css se retiró en la 1.1.0: sus reglas en uso
         // pasaron a hcsai-ui.css.
-        $ui_version = (string) filemtime( HCSAI_PATH . 'hup-ui/hup-admin.css' );
-        wp_enqueue_style( 'hup-ui-tokens-hcsai', HCSAI_URL . 'hup-ui/tokens.css', [], (string) filemtime( HCSAI_PATH . 'hup-ui/tokens.css' ) );
-        wp_enqueue_style( 'hup-ui-hcsai', HCSAI_URL . 'hup-ui/hup-admin.css', [ 'hup-ui-tokens-hcsai' ], $ui_version );
+        wp_enqueue_style( 'hup-ui-tokens-hcsai', HCSAI_URL . 'hup-ui/tokens.css', [], self::UI_VERSION );
+        wp_enqueue_style( 'hup-ui-hcsai', HCSAI_URL . 'hup-ui/hup-admin.css', [ 'hup-ui-tokens-hcsai' ], self::UI_VERSION );
         wp_enqueue_style( 'hcsai-ui', HCSAI_URL . 'admin/css/hcsai-ui.css', [ 'hup-ui-hcsai' ], (string) filemtime( HCSAI_PATH . 'admin/css/hcsai-ui.css' ) );
-        wp_enqueue_script( 'hup-ui-hcsai', HCSAI_URL . 'hup-ui/hup-admin.js', [], (string) filemtime( HCSAI_PATH . 'hup-ui/hup-admin.js' ), true );
+        wp_enqueue_script( 'hup-ui-hcsai', HCSAI_URL . 'hup-ui/hup-admin.js', [], self::UI_VERSION, true );
 
         // Dependencia de jQuery a propósito: este script solo se encola en el
         // admin (ver el guard de $hook arriba) y WordPress ya carga jQuery en

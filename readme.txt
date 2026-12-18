@@ -4,7 +4,7 @@ Tags: seo, ai, openai, gemini, woocommerce
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +141,12 @@ Uninstalling removes the configuration options, the log table, the temporary cac
 
 == Changelog ==
 
+= 1.3.0 =
+* Changed: the "Otros plugins HUP" section is now called "Más de HUP". It opens with a table comparing the free plugin and the Pro add-on, followed by the other free HUP plugins.
+* New: when the Pro add-on is active, the panel header says "HUP - Campos SEO con IA Pro" with a PRO badge, and the sections it adds are marked PRO in the menu.
+* New: `hcsai_pro_estado` filter, used by the add-on to tell the panel that it is active and the state of its license. The free plugin does not check licenses.
+* Changed: HUP admin design system updated to 1.5.0.
+
 = 1.2.2 =
 * Changed: the "Completar" action is now called "Generar SEO" (Generate SEO): the button on each row, its result notice, its card in Configuración and the panel descriptions.
 
@@ -224,6 +230,9 @@ Uninstalling removes the configuration options, the log table, the temporary cac
 * API keys encrypted with AES-256-CBC.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+The "Otros plugins HUP" section is now "Más de HUP" and compares the free plugin with the Pro add-on. Nothing changes in how SEO is generated.
 
 = 1.2.2 =
 The "Completar" button is now called "Generar SEO". It works the same. No settings change.

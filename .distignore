@@ -25,6 +25,7 @@ hup-ui/CLAUDE.md
 hup-ui/README.md
 hup-ui/CHANGELOG.md
 hup-ui/componentes.html
+hup-ui/plantilla
 
 # Paquetes construidos a mano (el zip de una versión anterior no debe viajar
 # dentro del de la siguiente)
