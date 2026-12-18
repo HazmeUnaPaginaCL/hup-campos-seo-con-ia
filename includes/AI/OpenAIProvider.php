@@ -48,9 +48,9 @@ class OpenAIProvider extends AbstractProvider {
      * Adapta el schema común (ResponseSchema) al formato estricto de OpenAI.
      *
      * El modo estricto exige que TODA propiedad figure en required y que no
-     * haya propiedades adicionales. Los campos que el schema común deja como
-     * opcionales se declaran entonces admitiendo null: la IA puede no
-     * rellenarlos, igual que con Gemini, y ResponseParser descarta los null.
+     * haya propiedades adicionales. Si el schema común dejara algún campo como
+     * opcional, se declararía admitiendo null, y ResponseParser descarta los
+     * null. Hoy ResponseSchema marca como obligatorio todo lo que se pide.
      *
      * @param array $schema Schema en el formato de ResponseSchema.
      * @return array JSON Schema estricto.

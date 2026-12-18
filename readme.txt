@@ -2,9 +2,9 @@
 Contributors: hazmeunapagina
 Tags: seo, ai, openai, gemini, woocommerce
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,8 +41,8 @@ If you use RankMath, Yoast SEO, All In One SEO, SEOPress, The SEO Framework or S
 
 **Supported AI providers**
 
-* OpenAI: GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra
-* Google: Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, Gemini 4 Argon
+* OpenAI: GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.3 Astra
+* Google: Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, Gemini 4 Hydrogen, Gemini 4 Carbon
 
 **Important:** this plugin relies on external AI services to work. See the "Third-Party Services" section below for what data is sent and to whom.
 
@@ -141,6 +141,15 @@ Uninstalling removes the configuration options, the log table, the temporary cac
 
 == Changelog ==
 
+= 1.2.1 =
+* Changed: Gemini 4 Argon, retired by Google on December 15, 2026, is replaced by Gemini 4 Carbon.
+* New: Gemini 4 Hydrogen is available.
+* Changed: GPT-6.1 Sol is replaced by GPT-6.2 Sol (same price), and GPT-6 Astra by GPT-6.3 Astra (lower price).
+* Fixed: a site set to a retired model now switches to its direct replacement instead of the cheapest model, and Configuración shows the model actually in use.
+* Fixed: with Gemini, every requested field is now filled in. Before, Gemini could leave the long and short descriptions or the social description empty.
+* Fixed: the notice for an API key that can no longer be read is displayed as a single paragraph.
+* Updated: prices per token for the cost log.
+
 = 1.2.0 =
 * Changed: the panel now lives under WooCommerce → HUP - SEO con IA, or under Tools when WooCommerce is not active. Existing links keep working.
 * New: SEOPress, The SEO Framework and Slim SEO are detected, and the generated fields are written into theirs.
@@ -212,6 +221,9 @@ Uninstalling removes the configuration options, the log table, the temporary cac
 * API keys encrypted with AES-256-CBC.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Replaces Gemini 4 Argon, which Google retired on December 15, 2026, and updates the model list. If you used a retired model, the plugin moves you to its replacement.
 
 = 1.2.0 =
 The panel moves to WooCommerce → HUP - SEO con IA (or Tools). Adds SEOPress, The SEO Framework and Slim SEO, and avoids repeated meta tags with Bricks. No settings change.

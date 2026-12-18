@@ -31,28 +31,56 @@ class Settings {
      * Modelo activo para el proveedor actual.
      */
     public static function model(): string {
-        $provider = self::provider();
-        $model    = sanitize_text_field( get_option( self::PREFIX . 'model_' . $provider, self::default_model( $provider ) ) );
+        return self::model_for( self::provider() );
+    }
+
+    /**
+     * Modelo que usa un proveedor: el guardado, o su reemplazo si ya no existe.
+     *
+     * Lo usan la generación y el selector de Configuración, para que lo que se
+     * ve marcado sea lo que de verdad se envía a la API.
+     */
+    public static function model_for( string $provider ): string {
+        $model = sanitize_text_field( get_option( self::PREFIX . 'model_' . $provider, self::default_model( $provider ) ) );
 
         // Un modelo guardado que ya no está en el catálogo (el proveedor lo apagó,
         // o un addon filtró la lista) haría fallar cada generación con un error de
-        // la API. Se cae al default del proveedor, que además es lo que el selector
-        // de Configuración ya muestra en ese caso: así UI y comportamiento coinciden.
+        // la API. Pasa a su sucesor directo, de la misma gama de calidad y precio;
+        // si no tiene, al default del proveedor. Antes iba siempre al default, y
+        // quien había elegido el modelo de mejor calidad acababa, sin aviso, en el
+        // más económico.
         $available = self::models_for( $provider );
         if ( ! empty( $available ) && ! isset( $available[ $model ] ) ) {
-            return self::default_model( $provider );
+            $successor = self::RETIRED_MODELS[ $model ] ?? '';
+            return isset( $available[ $successor ] ) ? $successor : self::default_model( $provider );
         }
 
         return $model;
     }
 
     /**
+     * Sucesor directo de cada modelo que salió del catálogo.
+     *
+     * Solo los que tienen un equivalente claro: el resto cae al default.
+     */
+    private const RETIRED_MODELS = [
+        'gpt-6.1-sol'      => 'gpt-6.2-sol',      // Mismo precio, versión nueva.
+        'gpt-6-astra'      => 'gpt-6.3-astra',    // Más barato y más nuevo.
+        'gemini-4-argon'   => 'gemini-4-carbon',  // Google lo apagó el 2026-12-15 y desvía a Carbon.
+        'gemini-3.7-flash' => 'gemini-3.8-flash', // Google ya lo redirigía.
+    ];
+
+    /**
      * Modelo por defecto para un proveedor.
      */
     public static function default_model( string $provider ): string {
-        // Deben ser modelos que cualquier cuenta nueva pueda usar: los Gemini 2.5
-        // dejaron de estarlo (Google los limita a quien ya los había usado), y
-        // un default inaccesible hace fallar la primera generación.
+        // Deben ser modelos que cualquier cuenta nueva pueda usar (los Gemini 2.5
+        // dejaron de estarlo: un default inaccesible hace fallar la primera
+        // generación) y sin fecha de retiro. Luna es además el sucesor que OpenAI
+        // asigna a gpt-4.1 y gpt-4o. En Google se queda 3.8 Flash y no Gemini 4
+        // Hydrogen: el 2026-12-18 Hydrogen agotaba los 60 s de espera en casi
+        // todas las pruebas, y un default lento falla en el primer uso. Revisar
+        // en enero de 2027, cuando 3.8 Flash suba a su precio.
         $defaults = [
             'openai' => 'gpt-6-luna',
             'google' => 'gemini-3.8-flash',
@@ -431,22 +459,26 @@ class Settings {
      */
     public static function models_catalog(): array {
         return apply_filters( 'hcsai_models_catalog', [
-            // Revisado 2026-10-28. OpenAI apagó gpt-4-turbo el 2026-10-23, apaga
-            // la familia gpt-5 el 2026-12-11 y gpt-4o/gpt-4o-mini/gpt-4.1 el
-            // 2027-01-14 (developers.openai.com/api/docs/deprecations). Quien
-            // tuviera uno guardado pasa al default por model().
+            // Revisado 2026-12-18 (developers.openai.com/api/docs/models y
+            // /deprecations). gpt-6.2-sol reemplaza a gpt-6.1-sol al mismo precio
+            // y gpt-6.3-astra a gpt-6-astra, más barato. OpenAI apaga gpt-4o,
+            // gpt-4o-mini y gpt-4.1 el 2027-01-14. Quien tuviera guardado un modelo
+            // retirado pasa a su sucesor por model_for().
             'openai' => [
                 'gpt-6-luna'    => 'GPT-6 Luna — Recomendado, más económico',
                 'gpt-6.1-terra' => 'GPT-6.1 Terra — Redacción más natural, costo medio',
-                'gpt-6.1-sol'   => 'GPT-6.1 Sol — Equilibrado',
-                'gpt-6-astra'   => 'GPT-6 Astra — Mejor calidad, costo alto',
+                'gpt-6.2-sol'   => 'GPT-6.2 Sol — Equilibrado',
+                'gpt-6.3-astra' => 'GPT-6.3 Astra — Mejor calidad, costo alto',
             ],
-            // Los Gemini 2.5 ya solo los sirve Google a cuentas que los usaban, y
-            // gemini-3.7-flash se redirige a 3.8 (ai.google.dev/gemini-api/docs/deprecations).
+            // Revisado 2026-12-18 (aistudio.google.com/docs/models y /deprecations).
+            // Google apagó gemini-4-argon el 2026-12-15 y desvía las cuentas que lo
+            // usaban a gemini-4-carbon. Los Gemini 2.5 solo los sirve a cuentas que
+            // ya los usaban.
             'google' => [
                 'gemini-3.5-flash-lite' => 'Gemini 3.5 Flash-Lite — Más económico',
                 'gemini-3.8-flash'      => 'Gemini 3.8 Flash — Recomendado',
-                'gemini-4-argon'        => 'Gemini 4 Argon — Mejor calidad',
+                'gemini-4-hydrogen'     => 'Gemini 4 Hydrogen — Generación más nueva',
+                'gemini-4-carbon'       => 'Gemini 4 Carbon — Mejor calidad, costo alto',
             ],
         ] );
     }
@@ -485,8 +517,8 @@ class Settings {
      * La salida incluye los tokens de razonamiento: ambos proveedores los
      * cobran a precio de salida.
      *
-     * Verificado 2026-10-28 contra developers.openai.com/api/docs/models y
-     * ai.google.dev/gemini-api/docs/pricing.
+     * Verificado 2026-12-18 contra developers.openai.com/api/docs/pricing y
+     * aistudio.google.com/docs/pricing. Tarifa estándar de contexto corto.
      *
      * @return array<string, float> slug => USD por token de salida
      */
@@ -494,12 +526,13 @@ class Settings {
         return apply_filters( 'hcsai_token_costs', [
             'gpt-6-luna'            => 0.00000050, // $0.50 / 1M
             'gpt-6.1-terra'         => 0.00000500, // $5.00 / 1M
-            'gpt-6.1-sol'           => 0.00001000, // $10.00 / 1M
-            'gpt-6-astra'           => 0.00005000, // $50.00 / 1M
+            'gpt-6.2-sol'           => 0.00001000, // $10.00 / 1M
+            'gpt-6.3-astra'         => 0.00004000, // $40.00 / 1M
             'gemini-3.5-flash-lite' => 0.00000250, // $2.50 / 1M
-            // Precios de lanzamiento con subida anunciada.
+            // Precio de lanzamiento con subida anunciada.
             'gemini-3.8-flash'      => self::price_until( '2027-01-01', 0.00000375, 0.00000750 ), // $3.75 → $7.50 / 1M
-            'gemini-4-argon'        => self::price_until( '2026-12-01', 0.00001000, 0.00002000 ), // $10 → $20 / 1M
+            'gemini-4-hydrogen'     => 0.00000750, // $7.50 / 1M
+            'gemini-4-carbon'       => 0.00002000, // $20.00 / 1M
         ] );
     }
 
@@ -516,11 +549,12 @@ class Settings {
         return apply_filters( 'hcsai_token_input_costs', [
             'gpt-6-luna'            => 0.00000010, // $0.10 / 1M
             'gpt-6.1-terra'         => 0.00000100, // $1.00 / 1M
-            'gpt-6.1-sol'           => 0.00000200, // $2.00 / 1M
-            'gpt-6-astra'           => 0.00001000, // $10.00 / 1M
+            'gpt-6.2-sol'           => 0.00000200, // $2.00 / 1M
+            'gpt-6.3-astra'         => 0.00000800, // $8.00 / 1M
             'gemini-3.5-flash-lite' => 0.00000030, // $0.30 / 1M
             'gemini-3.8-flash'      => self::price_until( '2027-01-01', 0.00000075, 0.00000150 ), // $0.75 → $1.50 / 1M
-            'gemini-4-argon'        => self::price_until( '2026-12-01', 0.00000200, 0.00000400 ), // $2 → $4 / 1M
+            'gemini-4-hydrogen'     => 0.00000150, // $1.50 / 1M
+            'gemini-4-carbon'       => 0.00000400, // $4.00 / 1M
         ] );
     }
 

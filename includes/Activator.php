@@ -42,8 +42,8 @@ class Activator {
      *
      * La migración de los prompts va aparte, con su propia marca (ver
      * migrate_legacy_prompts()). Un modelo guardado que salió del
-     * catálogo no se reescribe aquí: Settings::model() ya cae al default al
-     * leerlo. Lo que necesita una instalación nueva lo cubre
+     * catálogo no se reescribe aquí: Settings::model_for() ya pasa a su
+     * sucesor al leerlo. Lo que necesita una instalación nueva lo cubre
      * set_default_options().
      */
     private static function check_version_update(): void {

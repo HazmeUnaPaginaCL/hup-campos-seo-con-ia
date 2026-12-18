@@ -17,12 +17,6 @@ defined( 'ABSPATH' ) || exit;
 class ResponseSchema {
 
     /**
-     * Campos que, si se piden, la IA tiene que devolver siempre. El resto puede
-     * omitirse (Gemini) o venir en null (OpenAI).
-     */
-    private const REQUIRED = [ 'seo_title', 'meta_description', 'focus_keyword', 'post_title', 'post_content' ];
-
-    /**
      * Descripción de cada campo.
      *
      * @return array<string, array>
@@ -74,9 +68,14 @@ class ResponseSchema {
             return [];
         }
 
-        // Solo se marcan como obligatorios los campos que realmente se piden:
-        // exigir uno que no está en properties hace que Gemini rechace el schema.
-        $required = array_values( array_intersect( self::REQUIRED, array_keys( $properties ) ) );
+        // Todo campo que se pide es obligatorio. Antes solo lo eran el título, la
+        // meta descripción y la palabra clave, y Gemini se saltaba el resto: las
+        // descripciones y la de redes llegaban vacías y se pagaba igual la
+        // llamada. Lo que no se quiere ya no se pide (Settings::fields_for(), la
+        // selección de campos y missing_fields()), así que nada de lo pedido
+        // sobra. Se exigen solo claves de properties: exigir una que no está
+        // hace que Gemini rechace el schema.
+        $required = array_keys( $properties );
 
         return [
             'type'       => 'OBJECT',

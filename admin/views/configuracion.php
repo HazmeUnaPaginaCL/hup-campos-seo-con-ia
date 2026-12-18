@@ -138,7 +138,7 @@ if ( ! isset( $hcsai_panels[ $hcsai_panel ] ) ) {
             $has_key     = \HUP\CamposSeoIA\Settings::has_api_key( $slug );
             $conn        = \HUP\CamposSeoIA\Settings::connection_status( $slug );
             $unreadable  = \HUP\CamposSeoIA\Settings::api_key_unreadable( $slug );
-            $model_for   = get_option( HCSAI_PREFIX . 'model_' . $slug, \HUP\CamposSeoIA\Settings::default_model( $slug ) );
+            $model_for   = \HUP\CamposSeoIA\Settings::model_for( $slug );
             $model_list  = $models[ $slug ] ?? [];
         ?>
         <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="hup-card hup-seo-provider-block" data-provider="<?php echo esc_attr( $slug ); ?>"
@@ -172,7 +172,8 @@ if ( ! isset( $hcsai_panels[ $hcsai_panel ] ) ) {
                         </div>
                         <?php if ( $unreadable ) : ?>
                         <p class="hup-error">
-                            Hay una API key guardada pero no se puede descifrar. Suele ocurrir al cambiar las claves de seguridad (<em>salts</em>) de <code>wp-config.php</code>, de las que se deriva el cifrado. Vuelve a pegar tu API key aquí y guarda para restablecerla.
+                            <?php // Un solo span: .hup-error es flex y repartía em y code en columnas. ?>
+                            <span>Hay una API key guardada pero no se puede descifrar. Suele ocurrir al cambiar las claves de seguridad (<em>salts</em>) de <code>wp-config.php</code>, de las que se deriva el cifrado. Vuelve a pegar tu API key aquí y guarda para restablecerla.</span>
                         </p>
                         <?php else : ?>
                         <p class="hup-hint"><?php echo $has_key ? 'Tu API key está guardada de forma segura (encriptada).' : 'La API key se almacena encriptada con AES-256-CBC.'; ?></p>
