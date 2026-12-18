@@ -4,7 +4,7 @@ Tags: seo, ai, openai, gemini, woocommerce
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,11 +62,11 @@ This plugin **requires** an external artificial intelligence service in order to
 
 **When data is sent**
 
-Only when an administrator manually triggers an action in the plugin: completing the fields of a piece of content, creating a post, improving a post, or testing the API key connection. The plugin does **not** send anything automatically, on a schedule, or in the background, and it sends nothing from the site's front end.
+Only when an administrator manually triggers an action in the plugin: generating the SEO of a piece of content, creating a post, improving a post, or testing the API key connection. The plugin does **not** send anything automatically, on a schedule, or in the background, and it sends nothing from the site's front end.
 
 **What data is sent**
 
-From the selected content: title, the text of its content or description (up to 2,000 characters when completing fields, and up to 12,000 when improving a post), category and, for WooCommerce products, SKU, price and attributes. It also sends the business profile you define in the plugin (site type, industry, description, target audience, differentiators, geographic scope, area and delivery mode), plus the country and language.
+From the selected content: title, the text of its content or description (up to 2,000 characters when generating SEO, and up to 12,000 when improving a post), category and, for WooCommerce products, SKU, price and attributes. It also sends the business profile you define in the plugin (site type, industry, description, target audience, differentiators, geographic scope, area and delivery mode), plus the country and language.
 
 Every request asks the provider not to store it (`store: false`). This matters for Google Gemini, which since October 2026 stores requests by default for new paid-tier projects. Anything a provider keeps on its own terms (for example, for abuse monitoring) is governed by its policies.
 
@@ -96,9 +96,9 @@ By using this plugin you accept the terms of the AI provider you configure. The 
 
 = Which fields does the AI fill in? =
 
-Every field it knows how to write: the product's long description, the short description or excerpt, the tags, the alt text of the featured image, the SEO title, the meta description, the focus keyword and the Open Graph title and description. On a post it does not touch the article body when completing fields: rewriting it is what the "Mejorar" (Improve) action is for.
+Every field it knows how to write: the product's long description, the short description or excerpt, the tags, the alt text of the featured image, the SEO title, the meta description, the focus keyword and the Open Graph title and description. On a post it does not touch the article body when generating SEO: rewriting it is what the "Mejorar" (Improve) action is for.
 
-By default, "Completar" only fills the fields that are empty and only asks the AI for those, so nothing you wrote is replaced. If you want it to rewrite existing text too, enable "Sobrescribir" under **Configuración → Sitio y Prompts**.
+By default, "Generar SEO" (Generate SEO) only fills the fields that are empty and only asks the AI for those, so nothing you wrote is replaced. If you want it to rewrite existing text too, enable "Sobrescribir" under **Configuración → Sitio y Prompts**.
 
 Where they are written depends on your setup: into your SEO plugin's fields if you have one, or into the plugin's own fields if you don't, in which case it prints the meta tags itself. You can also edit any of them by hand from the modal.
 
@@ -122,9 +122,9 @@ The filter receives the part (`title`, `description` or `open_graph`) and the po
 
 Because a field is missing. Click the percentage on any row and you will see the breakdown: which fields are being measured on your installation, which are complete, which are partial, and how much each one contributes. Anything still missing can be written there by hand, and it counts the same.
 
-= Can I complete many products at once? =
+= Can I generate SEO for many products at once? =
 
-This version completes one piece of content at a time, using the "Completar" button on each row. The score scan does go through the whole catalogue, but it uses no AI: it only re-reads the fields that already exist and recalculates the percentages.
+This version generates SEO for one piece of content at a time, using the "Generar SEO" button on each row. The score scan does go through the whole catalogue, but it uses no AI: it only re-reads the fields that already exist and recalculates the percentages.
 
 = Where do I get an API key? =
 
@@ -140,6 +140,9 @@ Yes. API keys are encrypted with AES-256-CBC using your WordPress AUTH_KEY befor
 Uninstalling removes the configuration options, the log table, the temporary cache and the metadata generated by the plugin. API keys are **kept** by default, so that reinstalling does not force you to paste them again. If you would rather delete those too, tick the "Eliminar también las API keys al desinstalar" box under **Configuración → API y Modelo** before uninstalling.
 
 == Changelog ==
+
+= 1.2.2 =
+* Changed: the "Completar" action is now called "Generar SEO" (Generate SEO): the button on each row, its result notice, its card in Configuración and the panel descriptions.
 
 = 1.2.1 =
 * Changed: Gemini 4 Argon, retired by Google on December 15, 2026, is replaced by Gemini 4 Carbon.
@@ -221,6 +224,9 @@ Uninstalling removes the configuration options, the log table, the temporary cac
 * API keys encrypted with AES-256-CBC.
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+The "Completar" button is now called "Generar SEO". It works the same. No settings change.
 
 = 1.2.1 =
 Replaces Gemini 4 Argon, which Google retired on December 15, 2026, and updates the model list. If you used a retired model, the plugin moves you to its replacement.

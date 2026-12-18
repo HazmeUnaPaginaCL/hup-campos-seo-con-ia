@@ -66,7 +66,7 @@ class SingleGenerator {
         $fields_wanted = Settings::fields_for( $post->post_type );
 
         if ( empty( $fields_wanted ) ) {
-            return [ 'ok' => false, 'error' => 'Este tipo de contenido no tiene campos que completar.', 'score' => 0, 'tokens' => 0, 'cost' => 0 ];
+            return [ 'ok' => false, 'error' => 'Este tipo de contenido no tiene campos SEO que generar.', 'score' => 0, 'tokens' => 0, 'cost' => 0 ];
         }
 
         // La selección se aplica antes de pedir: lo que no se eligió no se paga.

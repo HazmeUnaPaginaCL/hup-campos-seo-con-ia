@@ -200,7 +200,7 @@ do_action( 'hcsai_admin_after_table', 'post' );
                     </td>
                     <td data-hcsai-col="generated"><?php if ( $generated ) : ?><span class="hup-badge hup-badge--success hup-badge--dot" title="Generado el <?php echo esc_attr( $generated ); ?>">IA</span><?php elseif ( $score > 0 ) : ?><span class="hup-badge hup-badge--dot" title="Tiene contenido SEO escrito a mano">Manual</span><?php else : ?><span class="hup-badge hup-badge--warning">Pendiente</span><?php endif; ?></td>
                     <td>
-                        <button type="button" class="hup-btn hup-btn--sm hup-btn--secondary hup-seo-gen-single" data-id="<?php echo esc_attr( $post->ID ); ?>">Completar</button>
+                        <button type="button" class="hup-btn hup-btn--sm hup-btn--secondary hup-seo-gen-single" data-id="<?php echo esc_attr( $post->ID ); ?>">Generar SEO</button>
                         <button type="button" class="hup-btn hup-btn--sm hup-btn--secondary hup-seo-edit-seo" data-id="<?php echo esc_attr( $post->ID ); ?>">Editar</button>
                     </td>
                 </tr>

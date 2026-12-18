@@ -125,7 +125,7 @@ require __DIR__ . '/partials/layout-open.php';
     <div class="hup-card__head"><h3 class="hup-card__title">Últimas generaciones</h3></div>
     <div class="hup-card__body">
     <?php if ( empty( $last_logs ) ) : ?>
-        <div class="hup-empty"><div class="hup-empty__icon"><span class="dashicons dashicons-list-view" aria-hidden="true"></span></div><div class="hup-empty__title">Aún no hay generaciones</div><p>Completa un producto o post para ver aquí su historial.</p></div>
+        <div class="hup-empty"><div class="hup-empty__icon"><span class="dashicons dashicons-list-view" aria-hidden="true"></span></div><div class="hup-empty__title">Aún no hay generaciones</div><p>Genera el SEO de un producto o post para ver aquí su historial.</p></div>
     <?php else : ?>
     <div class="hcsai-table-scroll"><table class="hup-table">
         <thead>

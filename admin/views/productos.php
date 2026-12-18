@@ -241,7 +241,7 @@ if ( ! function_exists( 'hcsai_sort_arrow' ) ) {
                     </td>
                     <td><span class="hup-badge <?php echo count( array_filter( $cf ) ) === count( $cf ) ? 'hup-badge--success' : 'hup-badge--warning'; ?>"><?php echo esc_html( count( array_filter( $cf ) ) ); ?> de <?php echo esc_html( count( $cf ) ); ?></span></td>
                     <td>
-                        <button type="button" class="hup-btn hup-btn--sm hup-btn--secondary hup-seo-gen-single" data-id="<?php echo esc_attr( $post->ID ); ?>">Completar</button>
+                        <button type="button" class="hup-btn hup-btn--sm hup-btn--secondary hup-seo-gen-single" data-id="<?php echo esc_attr( $post->ID ); ?>">Generar SEO</button>
                         <button type="button" class="hup-btn hup-btn--sm hup-btn--secondary hup-seo-edit-seo" data-id="<?php echo esc_attr( $post->ID ); ?>">Editar</button>
                     </td>
                 </tr>

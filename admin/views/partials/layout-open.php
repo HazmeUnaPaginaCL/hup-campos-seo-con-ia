@@ -18,8 +18,8 @@ if ( isset( $hcsai_aliases[ $hcsai_page ] ) ) {
 
 $hcsai_sections = [
     'dashboard'     => [ 'Dashboard', 'dashicons-dashboard', 'Revisa el estado del contenido y las generaciones recientes.' ],
-    'productos'     => [ 'Productos', 'dashicons-products', 'Escanea, completa y edita los campos de tus productos.' ],
-    'blog'          => [ 'Blog', 'dashicons-edit-page', 'Crea, mejora y completa el contenido de tus posts.' ],
+    'productos'     => [ 'Productos', 'dashicons-products', 'Escanea, genera el SEO y edita los campos de tus productos.' ],
+    'blog'          => [ 'Blog', 'dashicons-edit-page', 'Crea y mejora tus posts, y genera su SEO.' ],
     'configuracion' => [ 'Configuración', 'dashicons-admin-settings', 'Configura la IA, el perfil del sitio y los prompts.' ],
 ];
 
@@ -28,7 +28,7 @@ $hcsai_sections = [
 global $submenu;
 foreach ( (array) ( $submenu['hcsai'] ?? [] ) as $hcsai_submenu_item ) {
     if ( 'hcsai-paginas' === ( $hcsai_submenu_item[2] ?? '' ) ) {
-        $hcsai_sections['paginas'] = [ 'Páginas', 'dashicons-admin-page', 'Completa y edita los campos SEO de tus páginas.' ];
+        $hcsai_sections['paginas'] = [ 'Páginas', 'dashicons-admin-page', 'Genera y edita el SEO de tus páginas.' ];
         break;
     }
 }
@@ -55,7 +55,7 @@ $hcsai_nav_url = static function ( string $section ): string {
             <div class="hup-header__icon"><span class="dashicons dashicons-welcome-write-blog" aria-hidden="true"></span></div>
             <div class="hup-header__text">
                 <h2 class="hup-header__title">HUP - Campos SEO con IA <span class="hup-badge hup-badge--version">v<?php echo esc_html( HCSAI_VERSION ); ?></span></h2>
-                <p class="hup-header__desc">Completa con IA los campos SEO de tus productos y posts.</p>
+                <p class="hup-header__desc">Genera con IA el SEO de tus productos y posts.</p>
             </div>
             <div class="hup-header__support"><span class="dashicons dashicons-email-alt" aria-hidden="true"></span>¿Dudas o soporte? <a href="mailto:contacto@hazmeunapagina.cl">contacto@hazmeunapagina.cl</a></div>
         </header>

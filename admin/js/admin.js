@@ -84,7 +84,7 @@
     var id = $btn.data('id');
     var $row = $btn.closest('tr');
 
-    $btn.prop('disabled', true).html('<span class="hup-spinner"></span>Completando...');
+    $btn.prop('disabled', true).html('<span class="hup-spinner"></span>Generando SEO…');
 
     // Si sobrescribe o no lo decide Configuración, no este botón.
     ajax('generate', { post_id: id })
@@ -105,7 +105,7 @@
               .attr('title', 'Generado el ' + new Date().toLocaleString('es-CL'))
           );
           // Feedback de imagen
-          var msg = 'Campos completados — Score: ' + d.score + '%';
+          var msg = 'SEO generado · Score: ' + d.score + '%';
           if (d.has_thumbnail === false) {
             msg += ' Sin imagen destacada: alt text no aplicado';
           }
@@ -119,7 +119,7 @@
         }
       })
       .fail(function () { toast('Error de red', 'error'); })
-      .always(function () { $btn.prop('disabled', false).text('Completar'); });
+      .always(function () { $btn.prop('disabled', false).text('Generar SEO'); });
   });
 
   // ── Sincronía de prompts ────────────────────────────

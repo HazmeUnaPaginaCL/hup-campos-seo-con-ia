@@ -238,9 +238,9 @@ if ( ! isset( $hcsai_panels[ $hcsai_panel ] ) ) {
                 <div>
                 <p>Este plugin necesita un servicio externo de inteligencia artificial para generar contenido. Sin una API key configurada, las funciones de generación no operan.</p>
 
-                <p><strong>Cuándo se envían datos:</strong> solo cuando ejecutas manualmente una acción del plugin (completar los campos de un contenido, crear un post, mejorar un post o probar la conexión). No se envía nada de forma automática, programada ni desde el frontend del sitio.</p>
+                <p><strong>Cuándo se envían datos:</strong> solo cuando ejecutas manualmente una acción del plugin (generar el SEO de un contenido, crear un post, mejorar un post o probar la conexión). No se envía nada de forma automática, programada ni desde el frontend del sitio.</p>
 
-                <p><strong>Qué se envía:</strong> del contenido seleccionado, su título, el texto de su contenido o descripción (hasta 2.000 caracteres al completar campos, y hasta 12.000 al mejorar un post), categoría y —en productos WooCommerce— SKU, precio y atributos. Además, el perfil del negocio que defines en la pestaña "Sitio y Prompts" (tipo de sitio, rubro, descripción, público, diferenciadores, alcance, zona y modalidad), el país y el idioma. No se envían datos personales de usuarios, credenciales de WordPress ni datos de clientes o pedidos.</p>
+                <p><strong>Qué se envía:</strong> del contenido seleccionado, su título, el texto de su contenido o descripción (hasta 2.000 caracteres al generar SEO, y hasta 12.000 al mejorar un post), categoría y —en productos WooCommerce— SKU, precio y atributos. Además, el perfil del negocio que defines en la pestaña "Sitio y Prompts" (tipo de sitio, rubro, descripción, público, diferenciadores, alcance, zona y modalidad), el país y el idioma. No se envían datos personales de usuarios, credenciales de WordPress ni datos de clientes o pedidos.</p>
 
                 <p><strong>Almacenamiento en el proveedor:</strong> cada petición se envía pidiendo que no se guarde (<code>store: false</code>), también en Google Gemini, que desde octubre de 2026 guarda por defecto las peticiones de los proyectos de pago nuevos. Lo que cada proveedor conserve por su cuenta (por ejemplo, para vigilar abusos) se rige por sus términos.</p>
 
@@ -415,13 +415,13 @@ if ( ! isset( $hcsai_panels[ $hcsai_panel ] ) ) {
 
         <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="hup-card">
             <?php hcsai_settings_form_fields( 'overwrite', 'prompts' ); ?>
-            <div class="hup-card__head"><h3 class="hup-card__title">Completar campos</h3></div>
+            <div class="hup-card__head"><h3 class="hup-card__title">Generar SEO</h3></div>
             <div class="hup-card__body">
                 <label class="hup-toggle">
                     <input type="checkbox" name="hcsai_overwrite" value="1" <?php checked( $overwrite ); ?>>
                     <span class="hup-toggle__track"></span>Sobrescribir también los campos que ya tienen contenido
                 </label>
-                <p class="hup-hint">Desactivado, «Completar» solo rellena lo que está vacío y no pide a la IA lo que ya está escrito. Activado, reemplaza también lo existente. Los productos de WooCommerce no guardan revisiones: una descripción reemplazada no se puede recuperar.</p>
+                <p class="hup-hint">Desactivado, «Generar SEO» solo rellena lo que está vacío y no pide a la IA lo que ya está escrito. Activado, reemplaza también lo existente. Los productos de WooCommerce no guardan revisiones: una descripción reemplazada no se puede recuperar.</p>
             </div>
                     <?php hcsai_settings_card_foot( 'overwrite', 'Guardar preferencia' ); ?>
 </form>
